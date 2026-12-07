@@ -6,7 +6,7 @@ Then open http://localhost:8000/docs for interactive API docs.
 
 from fastapi import FastAPI
 
-from app.api.routes import health
+from app.api.routes import auth, health
 from app.core.config import get_settings
 
 
@@ -18,6 +18,7 @@ def create_app() -> FastAPI:
         description="Backend for Landed: job matching and visa answers for international talent.",
     )
     app.include_router(health.router)
+    app.include_router(auth.router)
     return app
 
 
