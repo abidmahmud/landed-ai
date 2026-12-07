@@ -1,0 +1,48 @@
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node / Next.js / Expo
+node_modules/
+.next/
+out/
+dist/
+build/
+.expo/
+*.tsbuildinfo
+npm-debug.log*
+
+# ML artifacts (tracked with MLflow, not git)
+mlruns/
+*.pkl
+*.joblib
+*.pt
+*.onnx
+
+# Data (never commit real CVs or scraped data)
+data/raw/
+data/processed/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
