@@ -37,6 +37,26 @@ Landed helps international students and graduates in Germany with the two things
 | 6. Cloud and security | 21 to 24 | AWS with Terraform, CD, security hardening |
 | 7. Showcase | 25 to 26 | Demo, design doc, write-ups |
 
+## Documentation
+
+- [Product brief](docs/product-brief.md): the problem, users, user stories, and success measures
+- [Architecture](docs/architecture.md): how the parts fit together, with a diagram
+- [Decision log](docs/decisions.md): what we chose and why
+- [How we work](CONTRIBUTING.md): workflow, review checklist, local setup
+
+## Repository layout
+
+```
+apps/web                 Next.js web app (Phase 2)
+apps/mobile              Expo mobile app (Phase 5)
+services/api             FastAPI backend (Phase 1)
+services/notifications   Node.js notifications service (Phase 5)
+ml                       Model training (Phase 4)
+pipelines                Data pipelines (Phase 4)
+infra                    Terraform for AWS (Phase 6)
+docs                     Product, architecture, decisions, learning log
+```
+
 ## Disclaimer
 
 Landed gives general information, not legal advice. Always check official sources for visa and residence questions.

@@ -1,0 +1,36 @@
+# Local development services. Start them with:  docker compose up -d
+# Stop them with:  docker compose down   (add -v to also delete the data)
+
+services:
+  db:
+    # PostgreSQL with the pgvector extension, which stores embeddings for AI search.
+    image: pgvector/pgvector:pg17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-landed}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+      POSTGRES_DB: ${POSTGRES_DB:-landed}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-landed} -d ${POSTGRES_DB:-landed}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    # In-memory store used as a cache and as the background job queue.
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  db-data:
